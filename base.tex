@@ -1,0 +1,46 @@
+\documentclass{article}
+
+\usepackage{xcolor}
+%\usepackage{a4wide}
+\usepackage[utf8]{inputenc} 
+\usepackage[T1]{fontenc} 
+\usepackage{multicol}
+
+\usepackage{geometry}
+\newgeometry{vmargin={17mm}, hmargin={17mm}}
+
+% Je nach Sprache ngerman oder english  
+\usepackage[ngerman]{babel}
+
+% Chord command
+\newcommand\chord[3][l]{%
+    \makebox[0pt][#1]{\begin{tabular}[b]{@{}l@{}}\textbf{#3}$^{\color{gray}#2}$\\\mbox{}\end{tabular}}}
+
+% Standalone Chord
+\newcommand\schord[2]{%
+    \textbf{#2}$^{\color{gray}#1}$}
+
+% für Chorus, Verse, Bridge, etc.
+\newcommand\sect[1]{%
+    \noindent{\LARGE \textbf{#1}}\vspace{0.15cm}\\}
+
+% Angaben des Lied 
+%SPLIT
+
+
+\begin{document}
+
+\sffamily
+\pagenumbering{gobble}
+
+\huge \noindent\textbf{\songTitle} \\
+\large\textbf{%
+Key: \songKey \ $\vert$ tempo: \songTempo\ bpm $\vert$ meter: \songMeter
+}\vspace{0.5cm}
+
+\Large
+\begin{multicols}{2}
+    %SPLIT
+\end{multicols}
+
+\end{document}
