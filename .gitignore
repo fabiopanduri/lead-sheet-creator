@@ -2,7 +2,7 @@
 ignore/
 out.tex
 songs/*.ls
-sheets/*.pdf
+songs/*.pdf
 
 ## Core latex/pdflatex auxiliary files:
 *.aux

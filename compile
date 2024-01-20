@@ -1,13 +1,13 @@
 #!/bin/bash
 
-python3 generate.py $1 $2
+python3 generate.py $1.ls $2
 pdflatex out.tex
 
 IFS='/' read -ra path <<< "$1"
 name=${path[-1]}
 
-mv out.pdf sheets/$name.pdf
+mv out.pdf songs/$name.pdf
 #rm out.*
 
-evince sheets/$name.pdf &
+evince songs/$name.pdf &
 
