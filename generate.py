@@ -14,7 +14,16 @@ def read_file(filename):
 def get_chord(chord, key):
     if "/" in chord:
         chord, bass = chord.split("/")
+        if bass[-1] == "#" or bass[-1] == "b":
+            if bass[-1] == "#":
+                sup = "\\texttt{\\#}"
+            else:
+                sup = "b"
+            bass = bass[:-1]
+        else:
+            sup = ""
         bass = CHORD_DB["keys"][key][int(bass) - 1]
+        bass += sup
     else:
         bass = None
 
@@ -75,21 +84,24 @@ def generate_tex(data, key=None):
 
         elif l == "#chord":
             time, chord = data[i].strip().split(";")
-            chord = get_chord(chord, meta["key"])
+            if chord != "N.C.":
+                chord = get_chord(chord, meta["key"])
             main_text += f" \chord{{{time}}}{{{chord}}}"
             i += 1
             continue
 
         elif l == "#wchord":
             time, chord = data[i].strip().split(";")
-            chord = get_chord(chord, meta["key"])
+            if chord != "N.C.":
+                chord = get_chord(chord, meta["key"])
             main_text += f"\chord{{{time}}}{{{chord}}}"
             i += 1
             continue
         
         elif l == "#schord":
             time, chord = data[i].strip().split(";")
-            chord = get_chord(chord, meta["key"])
+            if chord != "N.C.":
+                chord = get_chord(chord, meta["key"])
             main_text += f" \schord{{{time}}}{{{chord}}}"
             i += 1
             continue
