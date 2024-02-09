@@ -68,6 +68,10 @@ def generate_tex(data, key=None):
             main_text += " \\\\ \n" 
             continue
 
+        elif l == "#vfill":
+            main_text += "\n\\vfill\\null\n"
+            continue
+
         elif l == "#columnbreak":
             main_text += "\n\columnbreak\n"
             continue
@@ -130,13 +134,14 @@ def write_tex(filename, key=None):
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    print(args)
     if len(args) == 2:
         write_tex(args[0], key=args[1])
     elif len(args) == 1:
         write_tex(args[0])
     else:
         write_tex("songs/text", "C")
+
+    print(f"[INFO] Compiled {args[0]}")
 
 
 

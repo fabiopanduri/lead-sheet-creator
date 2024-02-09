@@ -1,7 +1,12 @@
 #!/bin/bash
 
 python3 generate.py $1.ls $2
-pdflatex out.tex
+if [ $? -ne 0 ]; then
+    echo "Python script failed"
+    exit 1
+fi
+
+pdflatex -interaction=batchmode out.tex
 
 IFS='/' read -ra path <<< "$1"
 name=${path[-1]}
