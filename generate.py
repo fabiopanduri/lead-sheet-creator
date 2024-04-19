@@ -86,27 +86,17 @@ def generate_tex(data, key=None):
             i += 1
             continue
 
-        elif l == "#chord":
+        elif l.startswith("#") and l.endswith("chord"):
             time, chord = data[i].strip().split(";")
             if chord != "N.C.":
                 chord = get_chord(chord, meta["key"])
-            main_text += f" \chord{{{time}}}{{{chord}}}"
-            i += 1
-            continue
 
-        elif l == "#wchord":
-            time, chord = data[i].strip().split(";")
-            if chord != "N.C.":
-                chord = get_chord(chord, meta["key"])
-            main_text += f"\chord{{{time}}}{{{chord}}}"
-            i += 1
-            continue
-        
-        elif l == "#schord":
-            time, chord = data[i].strip().split(";")
-            if chord != "N.C.":
-                chord = get_chord(chord, meta["key"])
-            main_text += f" \schord{{{time}}}{{{chord}}}"
+            if l == "#chord":
+                main_text += f" \chord{{{time}}}{{{chord}}}"
+            elif l == "#wchord":
+                main_text += f"\chord{{{time}}}{{{chord}}}"
+            elif l == "#schord":
+                main_text += f" \schord{{{time}}}{{{chord}}}"
             i += 1
             continue
 
