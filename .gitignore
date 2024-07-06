@@ -3,6 +3,7 @@ ignore/
 out.tex
 songs/*.ls
 songs/*.pdf
+todo.md
 
 ## Core latex/pdflatex auxiliary files:
 *.aux

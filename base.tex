@@ -14,11 +14,11 @@
 
 % Chord command
 \newcommand\chord[3][l]{%
-    \makebox[0pt][#1]{\begin{tabular}[b]{@{}l@{}}\textbf{#3}$^{\color{gray}#2}$\\\mbox{}\end{tabular}}}
+	\makebox[0pt][#1]{\begin{tabular}[b]{@{}l@{}}$^{\color{gray}#2}$\textbf{#3}\\\mbox{}\end{tabular}}}
 
 % Standalone Chord
 \newcommand\schord[2]{%
-    \textbf{#2}$^{\color{gray}#1}$}
+    $^{\color{gray}#1}$\textbf{#2}}
 
 % für Chorus, Verse, Bridge, etc.
 \newcommand\sect[1]{%
