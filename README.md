@@ -11,6 +11,17 @@ converts a ls file to a tex file which can
 then be generated using pdflatex or any other
 tex program.
 
+## Installation (for now linux only)
+Install latex and python
+```
+sudo apt install texlive-full python3
+```
+Clone the repository
+```
+git clone https://github.com/fabiopanduri/lead-sheet-creator.git
+```
+
+
 ## The .ls format
 
 Although the format is not only useable by the 
