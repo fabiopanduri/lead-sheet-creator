@@ -21,6 +21,19 @@ Clone the repository
 git clone https://github.com/fabiopanduri/lead-sheet-creator.git
 ```
 
+## Usage
+Create a song file using the ls format described below.
+Put the .ls files into the `songs` folder.
+To generate a pdf lead sheet for a song type
+```
+./compile songs/<SONG_NAME>
+```
+replacing `<SONG_NAME>` with the song name (i.e. the 
+file name but with out `.ls`).
+The pdf should then be generated in the songs folder.
+If you have evince installed it will also automatically 
+show the pdf.
+
 
 ## The .ls format
 
