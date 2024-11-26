@@ -27,11 +27,28 @@ def get_chord(chord, key):
     else:
         bass = None
 
+    strip = False
+    if chord.startswith("s"):
+        strip = True
+        chord = chord[1:]
+    
+    sign = False
+    if chord.startswith("b") or chord.startswith("#"):
+        sign = {"b": "b", "#": "\\texttt{\\#}"}[chord[0]]
+        chord = chord[1:]
+
     i, suffix = CHORD_DB["chords"][chord]
     base = CHORD_DB["keys"][key][i - 1]
 
+    if strip:
+        base = base[0]
+
+    if sign: 
+        base += sign
+
     if bass is not None:
         return base + suffix + "/" + bass
+
     return base + suffix
 
 
