@@ -1,6 +1,19 @@
 import json
 import sys
 
+TEXTSIZES = [
+    "tiny",
+    "scriptsize",
+    "footnotesize",
+    "small",
+    "normalsize",
+    "large",
+    "Large",
+    "LARGE",
+    "huge",
+    "Huge"
+]
+
 with open("keys.json", "r") as f:
     CHORD_DB = json.loads(f.read())
 
@@ -95,6 +108,15 @@ def generate_tex(data, key=None):
 
         elif l == "#newpage":
             main_text += "\n\\newpage\n"
+            continue
+
+        elif l == "#textsize":
+            textsize = data[i].strip()
+            i += 1
+            if textsize not in TEXTSIZES:
+                print(f"Text size {textsize} not valid")
+                continue
+            main_text += f"\n\\{textsize}\n"
             continue
 
         elif l == "#ghost":

@@ -240,3 +240,15 @@ Text on a page
 #newpage
 Text on new page 
 ```
+
+#### textsize
+Changes the text size using the latex command. 
+Possible options are:
+tiny, scriptsize, footnotesize, small, normalsize, large, Large, LARGE, huge, Huge
+
+Example:
+```
+Text on a page 
+#newpage
+Text on new page 
+```
