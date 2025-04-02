@@ -78,7 +78,7 @@ def generate_tex(data, key=None):
 
         elif l == "#sect":
             if last != "":
-                main_text += f"\n{{start_of_{section}}}\n"
+                main_text += f"\n{{end_of_{section}}}\n"
 
             section = data[i].strip().lower()
             if section.startswith("chorus"):
@@ -88,6 +88,7 @@ def generate_tex(data, key=None):
             elif section.startswith("bridge"):
                 section = "bridge"
             else:
+                i += 1
                 continue
 
             main_text += f"\n{{start_of_{section}}}\n"
@@ -106,13 +107,16 @@ def generate_tex(data, key=None):
             time, chord = data[i].strip().split(";")
             if chord != "N.C.":
                 chord = get_chord(chord, meta["key"])
+                main_text += f"[{chord}]"
 
-            main_text += f"[{chord}]"
             i += 1
             continue
 
         else:
             main_text += l.strip()
+
+    if last != "":
+        main_text += f"\n{{end_of_{section}}}\n"
 
     return main_text
 
