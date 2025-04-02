@@ -3,7 +3,9 @@ ignore/
 out.tex
 songs/*.ls
 songs/*.pdf
+songs/*.cho
 todo.md
+upload.sh
 
 ## Core latex/pdflatex auxiliary files:
 *.aux
