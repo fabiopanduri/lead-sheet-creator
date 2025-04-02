@@ -12,7 +12,7 @@ IFS='/' read -ra path <<< "$1"
 name=${path[-1]}
 
 mv out.pdf songs/$name.pdf
-#rm out.*
+rm out.*
 
 evince songs/$name.pdf &
 
