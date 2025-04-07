@@ -1,12 +1,6 @@
 import json
 import sys
 
-with open("config.json", "r") as f:
-    CONFIG = json.loads(f.read())
-
-with open("keys.json", "r") as f:
-    CHORD_DB = json.loads(f.read())
-
 def read_file(filename):
     with open(filename, "r") as f:
         data = f.readlines()
@@ -14,7 +8,7 @@ def read_file(filename):
     return data
 
 
-def get_chord(chord, key):
+def get_chord(chord, key, chord_db):
     if "/" in chord:
         chord, bass = chord.split("/")
         if bass[-1] == "#" or bass[-1] == "b":
@@ -55,7 +49,7 @@ def get_chord(chord, key):
     return base + suffix
 
 
-def generate_tex(data, key=None):
+def generate_tex(data, config, key=None):
     meta = dict()
     meta["title"] = data[0].strip()
     meta["key"], meta["tempo"], meta["meter"] = data[1].strip().split(";")
