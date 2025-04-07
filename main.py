@@ -32,7 +32,7 @@ def args(keys: list[str]) -> dict:
     )
     parser.add_argument(
         "-s",
-        dest="text-size",
+        dest="text_size",
         type=str,
         default=None,
         choices=[

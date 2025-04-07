@@ -63,6 +63,7 @@ def generate_tex(data, chord_db, config, key=None):
 \\newcommand{{\songTempo}}{{{meta["tempo"]}}}
 \\newcommand{{\songMeter}}{{{meta["meter"]}}}
     """
+    footer = ""
 
     main_text = f"\{config['default_textsize']}\n"
     i = 2
@@ -103,6 +104,11 @@ def generate_tex(data, chord_db, config, key=None):
             main_text += f"\n\\{textsize}\n"
             continue
 
+        elif l == "#footer":
+            footer = data[i].strip()
+            i += 1
+            continue
+
         elif l == "#ghost":
             chars = data[i].strip()
             main_text += f" \hphantom{{{chars}}} "
@@ -129,6 +135,8 @@ def generate_tex(data, chord_db, config, key=None):
         else:
             main_text += l
 
+    meta_text += f"\n\\newcommand{{\\footer}}{{{footer}}}"
+
     return meta_text, main_text
 
 
@@ -144,7 +152,6 @@ def write_tex(filename, chord_db, config, key=None):
 
     with open("out.tex", "w") as f:
         f.write(tex)
-
 
 
 
