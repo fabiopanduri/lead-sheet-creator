@@ -79,7 +79,11 @@ def main():
         key=arguments["transpose"]
     )
 
-    subprocess.run(["pdflatex", "-interaction=batchmode", "out.tex"])
+    res = subprocess.run(["pdflatex", "-interaction=batchmode", "out.tex"])
+
+    if res.returncode != 0:
+        print("[ERROR] Something went wrong while creating the pdf:")
+        return
 
     os.rename("out.pdf", f"{filebase}.pdf")
 
