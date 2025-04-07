@@ -60,8 +60,6 @@ def main():
 
     arguments = args(chord_db["keys"])
 
-    print(arguments)
-
     filebase = arguments["file"]
     if filebase.endswith(".ls"):
         filebase = filebase[:-3]
@@ -74,8 +72,6 @@ def main():
     if arguments["text_size"] is not None:
         config["default_textsize"] = arguments["text_size"]
 
-    print(config)
-
     src.generate.write_tex(
         filebase + ".ls",
         chord_db,
@@ -85,13 +81,13 @@ def main():
 
     subprocess.run(["pdflatex", "-interaction=batchmode", "out.tex"])
 
-    os.rename("out.pdf", f"songs/{filebase}.pdf")
+    os.rename("out.pdf", f"{filebase}.pdf")
 
     for file in os.listdir():
         if file.startswith("out"):
             os.remove(file)
 
-    print(f"[INFO] Generated pdf at songs/{filebase}.pdf")
+    print(f"[INFO] Generated pdf at {filebase}.pdf")
 
 if __name__ == "__main__":
     main()
