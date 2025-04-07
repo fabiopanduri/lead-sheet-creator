@@ -19,7 +19,7 @@ def args(keys: list[str]) -> dict:
     parser.add_argument("file", help="File to compile")
     parser.add_argument(
         "-t",
-        "--transpose",
+        dest="transpose",
         choices=keys,
         default=None,
         help="Key to transpose the song to",
@@ -32,9 +32,9 @@ def args(keys: list[str]) -> dict:
     )
     parser.add_argument(
         "-s",
-        "--text-size",
-        default=None,
+        dest="text-size",
         type=str,
+        default=None,
         choices=[
             "tiny",
             "scriptsize",

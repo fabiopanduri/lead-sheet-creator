@@ -26,13 +26,17 @@ Create a song file using the ls format described below.
 Put the .ls files into the `songs` folder.
 To generate a pdf lead sheet for a song type
 ```
-./compile songs/<SONG_NAME>
+python3 main.py songs/<SONG_NAME>
 ```
-replacing `<SONG_NAME>` with the song name (i.e. the 
-file name but with out `.ls`).
-The pdf should then be generated in the songs folder.
-If you have evince installed it will also automatically 
-show the pdf.
+replacing `<SONG_NAME>` with the filename of the ls file.
+The pdf is then stored in the songs folder.
+
+There are also options to change details at runtime, for instance
+the text size or the key of the song. For a list of all the options 
+type 
+```
+python3 main.py -h
+```
 
 ### config file
 There is a configuration file at `config.json`.
