@@ -1,18 +1,8 @@
 import json
 import sys
 
-TEXTSIZES = [
-    "tiny",
-    "scriptsize",
-    "footnotesize",
-    "small",
-    "normalsize",
-    "large",
-    "Large",
-    "LARGE",
-    "huge",
-    "Huge"
-]
+with open("config.json", "r") as f:
+    CONFIG = json.loads(f.read())
 
 with open("keys.json", "r") as f:
     CHORD_DB = json.loads(f.read())
@@ -44,7 +34,7 @@ def get_chord(chord, key):
     if chord.startswith("s"):
         strip = True
         chord = chord[1:]
-    
+
     sign = False
     if chord.startswith("b") or chord.startswith("#"):
         sign = {"b": "b", "#": "\\texttt{\\#}"}[chord[0]]
@@ -56,7 +46,7 @@ def get_chord(chord, key):
     if strip:
         base = base[0]
 
-    if sign: 
+    if sign:
         base += sign
 
     if bass is not None:
@@ -80,7 +70,7 @@ def generate_tex(data, key=None):
 \\newcommand{{\songMeter}}{{{meta["meter"]}}}
     """
 
-    main_text = ""
+    main_text = f"\{CONFIG['default_textsize']}\n"
     i = 2
     while i <= len(data[2:]):
         l = data[i].strip()
@@ -113,7 +103,7 @@ def generate_tex(data, key=None):
         elif l == "#textsize":
             textsize = data[i].strip()
             i += 1
-            if textsize not in TEXTSIZES:
+            if textsize not in CONFIG["textsizes"]:
                 print(f"Text size {textsize} not valid")
                 continue
             main_text += f"\n\\{textsize}\n"
@@ -129,6 +119,9 @@ def generate_tex(data, key=None):
             time, chord = data[i].strip().split(";")
             if chord != "N.C.":
                 chord = get_chord(chord, meta["key"])
+
+            if CONFIG["no_time"]:
+                time = ""
 
             if l == "#chord":
                 main_text += f" \chord{{{time}}}{{{chord}}}"

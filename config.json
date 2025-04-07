@@ -1,0 +1,16 @@
+{
+    "no_time": false,
+    "default_textsize": "Large",
+    "textsizes": [
+        "tiny",
+        "scriptsize",
+        "footnotesize",
+        "small",
+        "normalsize",
+        "large",
+        "Large",
+        "LARGE",
+        "huge",
+        "Huge"
+    ]
+}
