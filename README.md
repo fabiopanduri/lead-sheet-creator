@@ -34,6 +34,11 @@ The pdf should then be generated in the songs folder.
 If you have evince installed it will also automatically 
 show the pdf.
 
+### config file
+There is a configuration file at `config.json`.
+It contains different options like the default textsize or the 
+possibility to turn of the printing of the times.
+
 
 ## The .ls format
 
