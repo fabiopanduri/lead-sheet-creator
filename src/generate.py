@@ -19,7 +19,7 @@ def get_chord(chord, key, chord_db):
             bass = bass[:-1]
         else:
             sup = ""
-        bass = CHORD_DB["keys"][key][int(bass) - 1]
+        bass = chord_db["keys"][key][int(bass) - 1]
         bass += sup
     else:
         bass = None
@@ -34,8 +34,8 @@ def get_chord(chord, key, chord_db):
         sign = {"b": "b", "#": "\\texttt{\\#}"}[chord[0]]
         chord = chord[1:]
 
-    i, suffix = CHORD_DB["chords"][chord]
-    base = CHORD_DB["keys"][key][i - 1]
+    i, suffix = chord_db["chords"][chord]
+    base = chord_db["keys"][key][i - 1]
 
     if strip:
         base = base[0]
@@ -49,7 +49,7 @@ def get_chord(chord, key, chord_db):
     return base + suffix
 
 
-def generate_tex(data, config, key=None):
+def generate_tex(data, chord_db, config, key=None):
     meta = dict()
     meta["title"] = data[0].strip()
     meta["key"], meta["tempo"], meta["meter"] = data[1].strip().split(";")
@@ -64,7 +64,7 @@ def generate_tex(data, config, key=None):
 \\newcommand{{\songMeter}}{{{meta["meter"]}}}
     """
 
-    main_text = f"\{CONFIG['default_textsize']}\n"
+    main_text = f"\{config['default_textsize']}\n"
     i = 2
     while i <= len(data[2:]):
         l = data[i].strip()
@@ -97,7 +97,7 @@ def generate_tex(data, config, key=None):
         elif l == "#textsize":
             textsize = data[i].strip()
             i += 1
-            if textsize not in CONFIG["textsizes"]:
+            if textsize not in config["textsizes"]:
                 print(f"Text size {textsize} not valid")
                 continue
             main_text += f"\n\\{textsize}\n"
@@ -112,9 +112,9 @@ def generate_tex(data, config, key=None):
         elif l.startswith("#") and l.endswith("chord"):
             time, chord = data[i].strip().split(";")
             if chord != "N.C.":
-                chord = get_chord(chord, meta["key"])
+                chord = get_chord(chord, meta["key"], chord_db)
 
-            if CONFIG["no_time"]:
+            if config["no_time"]:
                 time = ""
 
             if l == "#chord":
@@ -132,11 +132,11 @@ def generate_tex(data, config, key=None):
     return meta_text, main_text
 
 
-def write_tex(filename, key=None):
+def write_tex(filename, chord_db, config, key=None):
     data = read_file(filename)
-    meta, main = generate_tex(data, key=key)
+    meta, main = generate_tex(data, chord_db, config, key=key)
 
-    with open("base.tex", "r") as f:
+    with open("src/base.tex", "r") as f:
         base = f.read()
 
     base_l = base.split("%SPLIT")
