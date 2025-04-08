@@ -129,6 +129,8 @@ def generate_tex(data, chord_db, config, key=None):
                 main_text += f"\chord{{{time}}}{{{chord}}}"
             elif l == "#schord":
                 main_text += f" \schord{{{time}}}{{{chord}}}"
+            elif l == "#bchord":
+                main_text += f"\\bchord{{{time}}}{{{chord}}}"
             i += 1
             continue
 

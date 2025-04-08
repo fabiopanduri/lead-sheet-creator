@@ -17,6 +17,10 @@
 \newcommand\chord[3][l]{%
 	\makebox[0pt][#1]{\begin{tabular}[b]{@{}l@{}}\textbf{#3}$^{\color{gray}#2}$\\\mbox{}\end{tabular}}}
 
+% Chord command
+\newcommand\bchord[3][l]{%
+    \makebox[0pt][#1]{\begin{tabular}[b]{@{}l@{}} (\textbf{#3}$^{\color{gray}#2}$)\\\mbox{}\end{tabular}}}
+
 % Standalone Chord
 \newcommand\schord[2]{%
     \textbf{#2}$^{\color{gray}#1}$}
