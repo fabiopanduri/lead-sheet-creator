@@ -117,7 +117,7 @@ def main():
 
             crafting_dir = os.path.join(config["base_path"], "crafting")
             pdf_bytes, filename = generate_pdf(
-                crafting_path,
+                crafting_dir,
                 song_text,
                 chord_db,
                 config,
