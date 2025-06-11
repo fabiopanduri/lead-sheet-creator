@@ -142,8 +142,7 @@ def generate_tex(data, chord_db, config, key=None):
     return meta_text, main_text
 
 
-def write_tex(filename, chord_db, config, key=None):
-    data = read_file(filename)
+def write_tex_from_text(data, chord_db, config, key=None):
     meta, main = generate_tex(data, chord_db, config, key=key)
 
     with open("src/base.tex", "r") as f:
@@ -155,6 +154,9 @@ def write_tex(filename, chord_db, config, key=None):
     with open("out.tex", "w") as f:
         f.write(tex)
 
+def write_tex(filename, chord_db, config, key=None):
+    data = read_file(filename)
+    write_tex_from_text(data, chord_db, config, key=None)
 
 
 if __name__ == "__main__":

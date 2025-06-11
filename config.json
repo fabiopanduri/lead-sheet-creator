@@ -12,5 +12,6 @@
         "LARGE",
         "huge",
         "Huge"
-    ]
+    ],
+    "base_path": "/home/fabio/Documents/git/lead-sheet-creator"
 }

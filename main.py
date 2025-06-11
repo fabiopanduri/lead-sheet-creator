@@ -35,7 +35,8 @@ def args(keys: list[str]) -> dict:
         dest="text_size",
         type=str,
         default=None,
-        choices=[
+        choices=
+        [
             "tiny",
             "scriptsize",
             "footnotesize",
