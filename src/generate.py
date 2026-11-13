@@ -130,7 +130,7 @@ def generate_tex(data, chord_db, config, key=None):
             elif l == "#schord":
                 main_text += f" \schord{{{time}}}{{{chord}}}"
             elif l == "#bchord":
-                main_text += f"\\bchord{{{time}}}{{{chord}}}"
+                main_text += f" \\bchord{{{time}}}{{{chord}}}"
             i += 1
             continue
 
@@ -156,7 +156,7 @@ def write_tex_from_text(data, chord_db, config, key=None):
 
 def write_tex(filename, chord_db, config, key=None):
     data = read_file(filename)
-    write_tex_from_text(data, chord_db, config, key=None)
+    write_tex_from_text(data, chord_db, config, key=key)
 
 
 if __name__ == "__main__":
